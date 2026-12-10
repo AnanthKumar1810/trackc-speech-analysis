@@ -1,5 +1,11 @@
 # Track C: Contrastive Speech Analysis
 
+## Review the project
+
+**Compare the same passage in two recordings.** Install the requirements and run `python src/serve.py`. Open the paired view and inspect one candidate region for its timing or acoustic evidence. The benchmark below uses digitally edited recordings.
+
+[Run the demo](#run-the-demo) · [Dataset card](DATASET_CARD.md) · [Model card](MODEL_CARD.md)
+
 An offline-first prototype for comparing a spoken take with a reference recording of the **same words**. It measures timing and acoustic differences, highlights candidate regions for review, and includes a reproducible benchmark built from public archival speeches and controlled digital edits.
 
 > **Scope:** This is a research prototype, not a validated speech-quality judge. Its reported benchmark results are from digitally modified archival recordings. They do not establish accuracy on naturally occurring speech or human speaking quality.
