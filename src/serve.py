@@ -82,7 +82,14 @@ class Handler(SimpleHTTPRequestHandler):
    if not 0<n<15_000_000:raise ValueError('Upload is too large (maximum request 15 MB).')
    payload=json.loads(self.rfile.read(n))
    result=(analyze_human if self.path in ('/api/compare-human','/api/compare-pair') else analyze)(payload);status=200
-  except Exception as e:result={'error':str(e)};status=400
-  body=json.dumps(result,allow_nan=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(body)
+   body=json.dumps(result,allow_nan=False).encode()
+  except Exception as e:
+   body=json.dumps({'error':str(e)}).encode()
+   status=400
+  self.send_response(status)
+  self.send_header('Content-Type','application/json')
+  self.send_header('Content-Length',str(len(body)))
+  self.end_headers()
+  self.wfile.write(body)
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=8765);args=ap.parse_args();print(f'Open http://127.0.0.1:{args.port}/evaluation.html',flush=True);ThreadingHTTPServer(('127.0.0.1',args.port),Handler).serve_forever()
